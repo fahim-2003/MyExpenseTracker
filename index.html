@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Expense Tracker</title>
+
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="two">
+
+        <div id="header">
+            <button id="theme-btn">🌙</button>
+            <h1>📩 Expense Tracker </h1>
+        </div>
+        <div class="container">
+
+
+            <div class="card balance"> Current Balance<br><br>
+                <div class="one"> $<span id="balance">0</span></div>
+            </div>
+
+            <div class="card income"> Total Income<br><br>
+                <div class="two">$<span id="income">0</span></div>
+            </div>
+
+            <div class="card expense"> Total Expense<br><br>
+                <div class="three">$<span id="expense">0</span></div>
+                <div style="margin-top: 10px; font-size: 0.9rem; color: #666;">
+                    Budget: $<span id="budget-display">0</span>
+                    <button onclick="setBudget()" style="margin-left: 10px; padding: 4px 8px; font-size: 0.8rem;">Set</button>
+                </div>
+            </div>
+
+            <hr>
+
+            <div class="stats-row">
+                <div class="summary-card month-summary">
+                    <h4>Month Summary</h4>
+                    <div class="summary-value">$<span id="month-balance">0</span></div>
+                    <div class="summary-sub">Income <span id="month-income">0</span> | Expense <span
+                            id="month-expense">0</span></div>
+                    <div class="summary-sub" id="budget-status" style="margin-top: 8px; font-weight: 600;"></div>
+                </div>
+                <div class="summary-card chart-card">
+                    <h4>Income vs Expense</h4>
+                    <div class="chart-container">
+                        <canvas id="income-expense-chart" width="260" height="260"></canvas>
+                    </div>
+                    <div class="chart-legend">
+                        <span><span class="dot income"></span>Income</span>
+                        <span><span class="dot expense"></span>Expense</span>
+                    </div>
+                </div>
+            </div>
+
+            <hr>
+
+            <div class="filter-panel">
+                <input type="text" id="search" placeholder="Search description or category">
+                <select id="filter-category">
+                    <option value="">All categories</option>
+                    <option value="Food">Food</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Bills">Bills</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Health">Health</option>
+                    <option value="Education">Education</option>
+                    <option value="Salary">Salary</option>
+                    <option value="Other">Other</option>
+                </select>
+                <input type="date" id="from-date">
+                <input type="date" id="to-date">
+                <button onclick="showData()" class="btn small">Apply</button>
+                <button onclick="exportToCSV()" class="btn small">Export CSV</button>
+                <button onclick="resetAllData()" class="btn small danger">Reset All Data</button>
+            </div>
+
+            <h4>Add Transaction</h4>
+
+            <input type="text" id="desc" placeholder="Enter description (e.g., Salary)">
+            <div class="form-row">
+                <input type="number" id="amount" placeholder="Enter +income / -expense">
+                <select id="category">
+                    <option value="Other">Other</option>
+                    <option value="Food">Food</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Bills">Bills</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Health">Health</option>
+                    <option value="Education">Education</option>
+                    <option value="Salary">Salary</option>
+                </select>
+            </div>
+
+            <button onclick="addTransaction()" class="btn">Add Transaction</button>
+
+            <hr>
+
+            <h2>Transaction History</h2>
+            <div id="undo-notice"></div>
+            <ul id="list"></ul>
+
+            <div id="one">! All data is saved locally in your browser</div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
